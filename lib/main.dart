@@ -9,7 +9,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: HomePage();
+      
+      home: HomePage(),
     );
   }
 }
@@ -23,8 +24,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child: 
-    Column(children: [Text("Hello World")],)
+    return Scaffold(
+      appBar: AppBar(title: Text("SpendSmart"),),
     );
   }
 }
