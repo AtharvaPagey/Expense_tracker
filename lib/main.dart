@@ -1,3 +1,4 @@
+import 'package:expense_tracker/expense_data.dart';
 import 'package:flutter/material.dart';
 import 'dart:math';
 import './form.dart';
@@ -13,18 +14,25 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       initialRoute: '/',
       routes: {
         '/': (context) => const HomePage(),
-        '/second': (context) => const FormPage(),
+        '/second': (context) => const ExpensePage(),
+        '/third': (context) => const FormPage(),
       },
     );
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,6 +55,7 @@ class HomePage extends StatelessWidget {
               Container(
                   height: 40,
                   width: 160,
+                  margin: EdgeInsets.all(20),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       gradient: LinearGradient(colors: [
@@ -58,14 +67,62 @@ class HomePage extends StatelessWidget {
                       Navigator.pushNamed(context, '/second');
                     },
                     child: Text(
+                      "Add expense",
+                      style: TextStyle(color: Colors.black),
+                    ),
+                  )),
+              Container(
+                  height: 40,
+                  width: 160,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      gradient: LinearGradient(colors: [
+                        const Color(0xFF007ADF),
+                        Color(0xFF00ECBC),
+                      ], transform: const GradientRotation(pi / 4))),
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.pushNamed(context, '/third');
+                    },
+                    child: Text(
                       "Create New Budget",
                       style: TextStyle(color: Colors.black),
                     ),
-                  ))
+                  )),
+              Container(
+                  height: 80,
+                  width: 200,
+                  padding: EdgeInsets.all(10),
+                  margin: EdgeInsets.all(20),
+                  child: TransactionList()),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class TransactionList extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: 1,
+      physics: const NeverScrollableScrollPhysics(), // Prevent scrolling within ListView
+      shrinkWrap: true,
+      itemBuilder: (ctx, index) {
+        return Card(
+          elevation: 5,
+          color: Color.fromARGB(255, 255, 255, 255),
+          
+          child: ListTile(
+            title: Text('dusane'),
+            subtitle: Text('amey'),
+            // Other properties you want to display like description, category, etc.
+          ),
+          
+        );
+      },
     );
   }
 }
@@ -102,7 +159,7 @@ class PieChartWidget extends StatelessWidget {
       height: 200,
       width: 200,
       padding: EdgeInsets.all(10),
-      margin: EdgeInsets.only(top:15, bottom: 40),
+      margin: EdgeInsets.only(top: 15, bottom: 40),
       child: PieChart(
         PieChartData(
           centerSpaceRadius: 5,
