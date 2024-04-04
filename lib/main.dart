@@ -73,22 +73,22 @@ class HomePage extends StatelessWidget {
 class PieChartWidget extends StatelessWidget {
   final List<PieChartSectionData> pieChartData = [
     PieChartSectionData(
-        value: 50,
+        value: 10,
         color: Color.fromRGBO(182, 81, 73, 1),
         title: 'Food',
         radius: 100),
     PieChartSectionData(
-        value: 20,
+        value: 30,
         color: Color.fromRGBO(224, 155, 128, 1),
         title: 'Entertainment',
         radius: 100),
     PieChartSectionData(
-        value: 10,
+        value: 50,
         color: Color.fromRGBO(232, 223, 206, 1),
         title: 'Stationary Supplies',
         radius: 100),
     PieChartSectionData(
-        value: 20,
+        value: 10,
         color: Color.fromRGBO(126, 142, 101, 1),
         title: 'Savings',
         radius: 100)
@@ -102,7 +102,7 @@ class PieChartWidget extends StatelessWidget {
       height: 200,
       width: 200,
       padding: EdgeInsets.all(10),
-      margin: EdgeInsets.all(10),
+      margin: EdgeInsets.only(top:15, bottom: 40),
       child: PieChart(
         PieChartData(
           centerSpaceRadius: 5,
